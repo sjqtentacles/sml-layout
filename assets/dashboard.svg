@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+  <rect x="0.0" y="0.0" width="320.0" height="200.0" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
+  <rect x="8.0" y="8.0" width="304.0" height="32.0" fill="#3b82f6" stroke="#0f172a" stroke-width="1"/>
+  <rect x="8.0" y="48.0" width="304.0" height="112.0" fill="#334155" stroke="#0f172a" stroke-width="1"/>
+  <rect x="8.0" y="48.0" width="80.0" height="112.0" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+  <rect x="96.0" y="48.0" width="216.0" height="112.0" fill="#f59e0b" stroke="#0f172a" stroke-width="1"/>
+  <rect x="8.0" y="168.0" width="304.0" height="24.0" fill="#a855f7" stroke="#0f172a" stroke-width="1"/>
+  <text x="4.0" y="14.0" font-family="monospace" font-size="11" fill="#f8fafc">root</text>
+  <text x="12.0" y="22.0" font-family="monospace" font-size="11" fill="#f8fafc">header</text>
+  <text x="12.0" y="62.0" font-family="monospace" font-size="11" fill="#f8fafc">body</text>
+  <text x="12.0" y="62.0" font-family="monospace" font-size="11" fill="#f8fafc">sidebar</text>
+  <text x="100.0" y="62.0" font-family="monospace" font-size="11" fill="#f8fafc">content</text>
+  <text x="12.0" y="182.0" font-family="monospace" font-size="11" fill="#f8fafc">footer</text>
+</svg>
