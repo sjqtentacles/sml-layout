@@ -52,7 +52,9 @@ end
    `min`); subtracting `padding` gives the **content rect** its children fill.
 2. Along the main axis, each child's base size is its `basis` (or its `min` on
    that axis when `basis = NONE`). Leftover space after bases, margins, and gaps
-   is shared among children by `grow` weight.
+   is shared among children by `grow` weight. A child that would end up below
+   its `min` is held at `min` and the remaining space is shared again among the
+   others, so siblings never overlap it.
 3. When **nothing grows**, `justify` distributes the leftover
    (`JCenter`/`JEnd`/`SpaceBetween`/`SpaceAround`); on the cross axis `align`
    places each child (`Stretch` fills, otherwise `Start`/`Center`/`End`).
@@ -132,7 +134,7 @@ examples/
   demo.sml       dashboard solve -> assets/dashboard.svg
 test/
   harness.sml    shared assertion harness
-  test.sml       exact-rect vectors (37 checks)
+  test.sml       exact-rect vectors (47 checks)
   entry.sml / main.sml
 tools/polybuild  Poly/ML build wrapper
 ```
@@ -143,7 +145,7 @@ crash on such code.
 
 ## Tests
 
-37 deterministic checks asserting **exact resolved rectangles** (formatted via
+47 deterministic checks asserting **exact resolved rectangles** (formatted via
 `fmtReal`): full-bleed fill; equal and weighted (`1:2:1`) flex rows; fixed
 `basis` subtracted before distributing the remainder; `padding`/`margin`/`gap`
 offsets; nested Row-in-Column composing absolute coordinates;
