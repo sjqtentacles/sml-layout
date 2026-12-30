@@ -174,6 +174,45 @@ struct
       val () = checkString "min clamps width up"
                  ("(0.0,0.0,80.0,100.0)", find ("small", r))
 
+      (* a clamped child pushes its siblings along instead of overlapping them *)
+      fun kids2 (dir, justify, kids) =
+        solve vp (cont ("root", dir, justify, Stretch, 0.0, kids))
+      val r = kids2 (Row, JStart,
+                     [ leaf ("a", 0.0, SOME 10.0, 50.0, 0.0)
+                     , leaf ("b", 0.0, SOME 20.0, 0.0, 0.0) ])
+      val () = checkString "min > basis: a" ("(0.0,0.0,50.0,100.0)",  find ("a", r))
+      val () = checkString "min > basis: b follows a" ("(50.0,0.0,20.0,100.0)", find ("b", r))
+      val r = kids2 (Column, JStart,
+                     [ leaf ("a", 0.0, SOME 10.0, 0.0, 50.0)
+                     , leaf ("b", 0.0, SOME 20.0, 0.0, 0.0) ])
+      val () = checkString "column: b follows a" ("(0.0,50.0,300.0,20.0)", find ("b", r))
+      val r = kids2 (Row, JEnd,
+                     [ leaf ("a", 0.0, SOME 10.0, 50.0, 0.0)
+                     , leaf ("b", 0.0, SOME 20.0, 0.0, 0.0) ])
+      val () = checkString "justify end uses clamped size: a"
+                 ("(230.0,0.0,50.0,100.0)", find ("a", r))
+      val () = checkString "justify end uses clamped size: b"
+                 ("(280.0,0.0,20.0,100.0)", find ("b", r))
+      (* growing children: free space left by the clamped one is re-shared *)
+      val r = kids2 (Row, JStart,
+                     [ leaf ("a", 1.0, SOME 0.0, 200.0, 0.0)
+                     , leaf ("b", 1.0, SOME 0.0, 0.0, 0.0) ])
+      val () = checkString "grow below min: a" ("(0.0,0.0,200.0,100.0)", find ("a", r))
+      val () = checkString "grow below min: b gets the rest"
+                 ("(200.0,0.0,100.0,100.0)", find ("b", r))
+      (* re-sharing 160 between b and c takes b below its own min: two rounds *)
+      val r = kids2 (Row, JStart,
+                     [ leaf ("a", 1.0, SOME 0.0, 140.0, 0.0)
+                     , leaf ("b", 1.0, SOME 0.0, 90.0, 0.0)
+                     , leaf ("c", 1.0, SOME 0.0, 0.0, 0.0) ])
+      val () = checkString "cascade: b" ("(140.0,0.0,90.0,100.0)", find ("b", r))
+      val () = checkString "cascade: c" ("(230.0,0.0,70.0,100.0)", find ("c", r))
+      (* a min that the grow share already covers changes nothing *)
+      val r = kids2 (Row, JStart,
+                     [ leaf ("a", 1.0, SOME 0.0, 80.0, 0.0)
+                     , leaf ("b", 1.0, SOME 0.0, 0.0, 0.0) ])
+      val () = checkString "grow above min: b" ("(150.0,0.0,150.0,100.0)", find ("b", r))
+
       (* ---- fmtReal spot checks ---- *)
       val () = section "fmtReal"
       val () = checkString "fmtReal 10.0"  ("10.0", fmtReal 10.0)
