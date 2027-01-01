@@ -3,6 +3,8 @@ $(SML_LIB)/basis/basis.mlb
 ../lib/github.com/sjqtentacles/sml-layout/sources.mlb
 
 harness.sml
+test_layout2.sml
+test_flex.sml
 test.sml
 entry.sml
 main.sml
