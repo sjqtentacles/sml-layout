@@ -223,5 +223,7 @@ struct
       ()
     end
 
-  fun run () = (reset (); runAll (); Harness.run ())
+  fun run () =
+    ( reset (); runAll (); LayoutMoreTests.runAll (); FlexTests.runAll ()
+    ; Harness.run () )
 end
